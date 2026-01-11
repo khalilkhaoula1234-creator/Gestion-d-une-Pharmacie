@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Médicaments - Pharmacie</title>
+  <link rel="stylesheet" href="style3.css">
+</head>
+<body>
+  <h1>Nos médicaments</h1>
+
+  <div class="grid">
+    <!-- Doliprane -->
+    <div class="card" data-id="1">
+      <img src="/images/w-501-h-501-zc-2-doliprane-500-mg-des-27-kg-16-comprimes-doliprane4-1695633640.jpg.webp" alt="Doliprane 500mg">
+      <div class="card-body">
+        <div class="card-title">Doliprane 500mg</div>
+        <div class="card-price">10.00 MAD</div>
+        <div class="card-desc">Antalgique / antipyrétique.</div>
+        <button class="btn-commander">Commander</button>
+      </div>
+    </div>
+
+    <!-- Amoxicilline -->
+    <div class="card" data-id="2">
+      <img src="/images/amoxicilline-eg-1-g-comprime-dispersible.webp" alt="Amoxicilline 1g">
+      <div class="card-body">
+        <div class="card-title">Amoxicilline 1g</div>
+        <div class="card-price">35.50 MAD</div>
+        <div class="card-desc">Antibiotique.</div>
+        <button class="btn-commander">Commander</button>
+      </div>
+    </div>
+
+    <!-- Ibuprofène -->
+    <div class="card" data-id="3">
+      <img src="/images/F10001312-p10.webp" alt="Ibuprofène 400mg">
+      <div class="card-body">
+        <div class="card-title">Ibuprofène 400mg</div>
+        <div class="card-price">18.90 MAD</div>
+        <div class="card-desc">Anti-inflammatoire.</div>
+        <button class="btn-commander">Commander</button>
+      </div>
+    </div>
+
+    <!-- Vitamine C -->
+    <div class="card" data-id="4">
+      <img src="/images/3160920651748_1.webp" alt="Vitamine C 1000mg">
+      <div class="card-body">
+        <div class="card-title">Vitamine C 1000mg</div>
+        <div class="card-price">22.00 MAD</div>
+        <div class="card-desc">Complément vitaminé.</div>
+        <button class="btn-commander">Commander</button>
+      </div>
+    </div>
+
+    <!-- Paracétamol sirop -->
+    <div class="card" data-id="5">
+      <img src="/images/paracétamol-500-mg-16-comprimés-effervescents-biogaran.webp" alt="Paracétamol sirop">
+      <div class="card-body">
+        <div class="card-title">Paracétamol sirop</div>
+        <div class="card-price">15.00 MAD</div>
+        <div class="card-desc">Forme sirop pour enfants.</div>
+        <button class="btn-commander">Commander</button>
+      </div>
+    </div>
+
+    <!-- Aspirine -->
+    <div class="card" data-id="6">
+      <img src="/images/MTI3ZGQxLmpwZw.webp" alt="Aspirine 500mg">
+      <div class="card-body">
+        <div class="card-title">Aspirine 500mg</div>
+        <div class="card-price">12.50 MAD</div>
+        <div class="card-desc">Antalgique et antipyrétique</div>
+        <button class="btn-commander">Commander</button>
+      </div>
+    </div>
+
+    <!-- Sirop toux -->
+    <div class="card" data-id="7">
+      <img src="/images/toplexil-sirop-avec-sucre-150ml.webp" alt="Sirop Toux 150ml">
+      <div class="card-body">
+        <div class="card-title">Sirop Toux 150ml</div>
+        <div class="card-price">25.00 MAD</div>
+        <div class="card-desc">Antibiotique</div>
+        <button class="btn-commander">Commander</button>
+      </div>
+    </div>
+
+    <!-- Gel désinfectant -->
+    <div class="card" data-id="8">
+      <img src="/images/w-501-h-501-zc-2-bactidose-gel-hydroalcoolique-hygiene-mains-gilbert31-1708607800.jpg.webp" alt="Gel Désinfectant">
+      <div class="card-body">
+        <div class="card-title">Gel Désinfectant</div>
+        <div class="card-price">30.00 MAD</div>
+        <div class="card-desc">Anti‑inflammatoire non stéroïdien</div>
+        <button class="btn-commander">Commander</button>
+      </div>
+    </div>
+  </div>
+
+  <p id="msgCommande" style="margin-top:15px;text-align:center;font-size:14px;"></p>
+
+<script>
+    const API = 'http://localhost:3001';
+    // Quand on clique sur "Commander" pour un médicament
+    document.querySelectorAll('.btn-commander').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const card = btn.closest('.card');
+        const id = Number(card.dataset.id);      // id_medicament
+        const nom = card.querySelector('.card-title').textContent.trim();
+        const msg = document.getElementById('msgCommande');
+
+        try {
+          const res = await fetch(API + '/api/commande-rapide', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              id_medicament: id,
+              quantite: 1          // quantité par défaut = 1
+            })
+          });
+
+          const data = await res.json();
+
+          if (res.ok && data.success) {
+            msg.style.color = 'green';
+            msg.textContent = `Commande enregistrée pour ${nom} (quantité 1). Numéro de vente :
+             ${data.id_vente}`;
+          } else {
+            msg.style.color = 'red';
+            msg.textContent = data.message || 'Erreur lors de la commande.';
+          }
+        } catch (e) {
+          msg.style.color = 'red';
+          msg.textContent = 'Erreur de connexion au serveur.';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

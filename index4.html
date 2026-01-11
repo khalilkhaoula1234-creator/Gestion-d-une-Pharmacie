@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard Pharmacie</title>
+  <link rel="stylesheet" href="style4.css">
+</head>
+<body>
+  <h1>Dashboard Pharmacie</h1>
+  <!--  compte employé -->
+  <div class="section">
+    <div class="section-title">Compte employé</div>
+    <div class="row">
+      <div class="card">
+        <h3>Modifier le mot de passe</h3>
+        <label>ID employé</label>
+        <input type="number" id="empId">
+        <label>Nouveau mot de passe</label>
+        <input type="password" id="empPwd">
+        <button id="btnChangePwd">Mettre à jour</button>
+        <div id="msgPwd" class="msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 1 : Gestion des médicaments -->
+  <div class="section">
+    <div class="section-title">Gestion des médicaments</div>
+    <div class="row">
+      <!-- Ajouter un médicament -->
+      <div class="card">
+        <h3>Ajouter un nouveau médicament</h3>
+        <label>Nom</label>
+        <input type="text" id="medNom">
+        <label>Dosage</label>
+        <input type="text" id="medDosage" placeholder="ex: 500mg">
+        <label>Prix (MAD)</label>
+        <input type="number" step="0.01" id="medPrix">
+        <label>Date d’expiration</label>
+        <input type="date" id="medDate">
+        <button id="btnAddMed">Enregistrer</button>
+        <div id="msgAddMed" class="msg"></div>
+      </div>
+      <div class="card">
+        <h3>Entrée / sortie de stock</h3>
+        <label>ID médicament</label>
+        <input type="number" id="stockId">
+        <label>Variation de stock (+ entrée / - sortie)</label>
+        <input type="number" id="stockDelta" placeholder="ex: +10 ou -5">
+        <button id="btnUpdateStock">Appliquer</button>
+        <div id="msgStock" class="msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2 : Alertes stock et dates -->
+  <div class="section">
+    <div class="section-title">Alertes stock et dates</div>
+    <div class="row">
+      <!-- Stock faible -->
+      <div class="card">
+        <h3>Stock faible</h3>
+        <label>Seuil minimum</label>
+        <input type="number" id="seuilStock" value="5">
+        <button id="btnLowStock">Afficher les produits en stock faible</button>
+        <ul id="listeLowStock"></ul>
+      </div>
+      <div class="card">
+        <h3>Dates d’expiration</h3>
+        <button id="btnExpired">Produits expirés</button>
+        <button id="btnExpiring">Expirent dans 1 mois</button>
+        <ul id="listeExpire"></ul>
+      </div>
+      <div class="card">
+        <h3>Suppression des expirés</h3>
+        <p style="font-size:12px;color:#6b7280;">
+          Supprime tous les médicaments dont la date d’expiration est passée.
+        </p>
+        <button class="danger" id="btnDelExpired">Supprimer les expirés</button>
+        <div id="msgDel" class="msg"></div>
+      </div>
+    </div>
+  </div>
+  <!-- JS identique à ta version précédente (fetch vers l’API) -->
+  <script src="/script.js" ></script>
+</body>
+</html>

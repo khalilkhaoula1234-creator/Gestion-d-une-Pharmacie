@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Pharmacie - Accueil</title>
+ <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Pharmacie</h1>
+    <p>Choisissez votre profil pour continuer.</p>
+    <div class="btn-group">
+      <button class="btn-client" id="btnClient">Client</button>
+      <button class="btn-employe" id="btnEmploye">Employé</button>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('btnClient').addEventListener('click', function () {
+      window.location.href = 'index3.html';
+    });
+
+    document.getElementById('btnEmploye').addEventListener('click', function () {
+      window.location.href = 'index2.html';
+    });
+  </script>
+</body>
+</html>
